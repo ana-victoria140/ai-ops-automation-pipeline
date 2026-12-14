@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & Automation Production Workflows | Victoria Fossa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">LIVE PRODUCTION WORKFLOW • GITHUB ACTIONS + PYTHON + JS</span>
+      <h1>Autonomous Telemetry & AI Triage Pipeline</h1>
+      <p class="subtitle">
+        End-to-end automation built and maintained in production: ingests operational & security events on a cron schedule, detects anomalies, generates structured triage summaries, and updates live state automatically.
+      </p>
+      <div class="architecture-flow">
+        <div class="node">1. Cron Trigger<br><small>Every 6h (GitHub Actions)</small></div>
+        <span class="arrow">→</span>
+        <div class="node">2. Python Engine<br><small>Ingestion & Anomaly Rules</small></div>
+        <span class="arrow">→</span>
+        <div class="node">3. AI Triage Summary<br><small>Root-Cause & Action</small></div>
+        <span class="arrow">→</span>
+        <div class="node">4. Live JSON & UI<br><small>Auto-Commit + JS Dashboard</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Production Runs</span>
+        <strong id="kpi-runs">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Events Processed</span>
+        <strong id="kpi-events">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Anomalies Flagged</span>
+        <strong id="kpi-anomalies">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Manual Triage Saved</span>
+        <strong id="kpi-saved">--</strong>
+      </div>
+    </section>
+
+    <section class="simulator-box">
+      <div class="section-header">
+        <h2>Interactive Workflow Sandbox (Client-Side JS Engine)</h2>
+        <p>Test the exact anomaly-detection and triage logic directly in your browser with custom telemetry inputs.</p>
+      </div>
+      <form id="sim-form" class="sim-controls">
+        <label>
+          Failed Logins (15m)
+          <input type="number" id="in-logins" value="22" min="0" required />
+        </label>
+        <label>
+          API Latency (ms)
+          <input type="number" id="in-latency" value="145" min="1" required />
+        </label>
+        <label>
+          Conversion Drop (%)
+          <input type="number" id="in-drop" value="1.2" step="0.1" min="0" required />
+        </label>
+        <button type="submit" class="btn-primary">Run Triage Simulation</button>
+      </form>
+      <div id="sim-output" class="sim-result hidden"></div>
+    </section>
+
+    <section class="runs-section">
+      <div class="section-header row-between">
+        <div>
+          <h2>Production Execution Log</h2>
+          <p id="last-updated">Syncing with data/production_runs.json...</p>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="ALL">All</button>
+          <button class="filter-btn" data-filter="HIGH">High</button>
+          <button class="filter-btn" data-filter="MEDIUM">Medium</button>
+          <button class="filter-btn" data-filter="NORMAL">Normal</button>
+        </div>
+      </div>
+      <div id="runs-container" class="runs-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Ana Victoria Fossa</strong> • <a href="https://github.com/ana-victoria140" target="_blank" rel="noopener">GitHub (@ana-victoria140)</a> • <a href="https://ana-victoria140.github.io" target="_blank" rel="noopener">Portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
