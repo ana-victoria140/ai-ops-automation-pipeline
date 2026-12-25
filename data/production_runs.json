@@ -1,7 +1,27 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-25 05:02 UTC",
+  "last_updated": "2026-12-25 13:16 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20261225-1316",
+      "timestamp": "2026-12-25 13:16 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 4737,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2026-12-25 13:16 UTC",
+        "failed_logins_15m": 34,
+        "api_latency_ms": 118,
+        "conversion_drop_pct": 1.1,
+        "events_processed": 4737
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (34 in 15m)"
+      ],
+      "ai_summary": "Automated triage flagged 1 anomaly(ies): Spike in failed SSH/Auth attempts (34 in 15m). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261225-0502",
       "timestamp": "2026-12-25 05:02 UTC",
@@ -462,26 +482,6 @@
         "api_latency_ms": 132,
         "conversion_drop_pct": 0.4,
         "events_processed": 4748
-      },
-      "anomalies": [
-        "Spike in failed SSH/Auth attempts (19 in 15m)"
-      ],
-      "ai_summary": "Automated triage flagged 1 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m). Root-cause correlation points to transient traffic burst / credential stuffing.",
-      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
-    },
-    {
-      "run_id": "RUN-20261217-1235",
-      "timestamp": "2026-12-17 12:35 UTC",
-      "status": "SUCCESS",
-      "severity": "HIGH",
-      "events_processed": 1452,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-17 12:35 UTC",
-        "failed_logins_15m": 19,
-        "api_latency_ms": 132,
-        "conversion_drop_pct": 1.1,
-        "events_processed": 1452
       },
       "anomalies": [
         "Spike in failed SSH/Auth attempts (19 in 15m)"
