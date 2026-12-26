@@ -1,7 +1,28 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-26 05:00 UTC",
+  "last_updated": "2026-12-26 12:37 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20261226-1237",
+      "timestamp": "2026-12-26 12:37 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 3418,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2026-12-26 12:37 UTC",
+        "failed_logins_15m": 19,
+        "api_latency_ms": 410,
+        "conversion_drop_pct": 0.4,
+        "events_processed": 3418
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (19 in 15m)",
+        "Elevated API p95 latency (410 ms vs <180 ms baseline)"
+      ],
+      "ai_summary": "Automated triage flagged 2 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m); Elevated API p95 latency (410 ms vs <180 ms baseline). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261226-0500",
       "timestamp": "2026-12-26 05:00 UTC",
@@ -464,27 +485,6 @@
         "Elevated API p95 latency (410 ms vs <180 ms baseline)"
       ],
       "ai_summary": "Automated triage flagged 1 anomaly(ies): Elevated API p95 latency (410 ms vs <180 ms baseline). Root-cause correlation points to transient traffic burst / credential stuffing.",
-      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
-    },
-    {
-      "run_id": "RUN-20261218-1211",
-      "timestamp": "2026-12-18 12:11 UTC",
-      "status": "SUCCESS",
-      "severity": "MEDIUM",
-      "events_processed": 1442,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-18 12:11 UTC",
-        "failed_logins_15m": 5,
-        "api_latency_ms": 410,
-        "conversion_drop_pct": 14.5,
-        "events_processed": 1442
-      },
-      "anomalies": [
-        "Elevated API p95 latency (410 ms vs <180 ms baseline)",
-        "Funnel conversion drop detected (-14.5%)"
-      ],
-      "ai_summary": "Automated triage flagged 2 anomaly(ies): Elevated API p95 latency (410 ms vs <180 ms baseline); Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
       "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
     }
   ]
