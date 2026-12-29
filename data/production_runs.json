@@ -1,7 +1,28 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-29 01:33 UTC",
+  "last_updated": "2026-12-29 14:42 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20261229-1442",
+      "timestamp": "2026-12-29 14:42 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 4088,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2026-12-29 14:42 UTC",
+        "failed_logins_15m": 19,
+        "api_latency_ms": 129,
+        "conversion_drop_pct": 14.5,
+        "events_processed": 4088
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (19 in 15m)",
+        "Funnel conversion drop detected (-14.5%)"
+      ],
+      "ai_summary": "Automated triage flagged 2 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m); Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261229-0133",
       "timestamp": "2026-12-29 01:33 UTC",
@@ -462,26 +483,6 @@
       "anomalies": [],
       "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
       "recommended_action": "Continue scheduled monitoring."
-    },
-    {
-      "run_id": "RUN-20261220-1659",
-      "timestamp": "2026-12-20 16:59 UTC",
-      "status": "SUCCESS",
-      "severity": "MEDIUM",
-      "events_processed": 2756,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-20 16:59 UTC",
-        "failed_logins_15m": 3,
-        "api_latency_ms": 118,
-        "conversion_drop_pct": 14.5,
-        "events_processed": 2756
-      },
-      "anomalies": [
-        "Funnel conversion drop detected (-14.5%)"
-      ],
-      "ai_summary": "Automated triage flagged 1 anomaly(ies): Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
-      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
     }
   ]
 }
