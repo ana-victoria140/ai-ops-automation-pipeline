@@ -1,7 +1,27 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-30 13:49 UTC",
+  "last_updated": "2026-12-30 23:50 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20261230-2350",
+      "timestamp": "2026-12-30 23:50 UTC",
+      "status": "SUCCESS",
+      "severity": "MEDIUM",
+      "events_processed": 3464,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2026-12-30 23:50 UTC",
+        "failed_logins_15m": 5,
+        "api_latency_ms": 129,
+        "conversion_drop_pct": 14.5,
+        "events_processed": 3464
+      },
+      "anomalies": [
+        "Funnel conversion drop detected (-14.5%)"
+      ],
+      "ai_summary": "Automated triage flagged 1 anomaly(ies): Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261230-1349",
       "timestamp": "2026-12-30 13:49 UTC",
@@ -465,24 +485,6 @@
         "api_latency_ms": 129,
         "conversion_drop_pct": 1.1,
         "events_processed": 3102
-      },
-      "anomalies": [],
-      "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
-      "recommended_action": "Continue scheduled monitoring."
-    },
-    {
-      "run_id": "RUN-20261222-0010",
-      "timestamp": "2026-12-22 00:10 UTC",
-      "status": "SUCCESS",
-      "severity": "NORMAL",
-      "events_processed": 4202,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-22 00:10 UTC",
-        "failed_logins_15m": 2,
-        "api_latency_ms": 118,
-        "conversion_drop_pct": 0.6,
-        "events_processed": 4202
       },
       "anomalies": [],
       "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
