@@ -1,7 +1,27 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-31 14:01 UTC",
+  "last_updated": "2026-12-31 23:15 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20261231-2315",
+      "timestamp": "2026-12-31 23:15 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 3452,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2026-12-31 23:15 UTC",
+        "failed_logins_15m": 34,
+        "api_latency_ms": 129,
+        "conversion_drop_pct": 1.1,
+        "events_processed": 3452
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (34 in 15m)"
+      ],
+      "ai_summary": "Automated triage flagged 1 anomaly(ies): Spike in failed SSH/Auth attempts (34 in 15m). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261231-1401",
       "timestamp": "2026-12-31 14:01 UTC",
@@ -467,27 +487,6 @@
         "Funnel conversion drop detected (-14.5%)"
       ],
       "ai_summary": "Automated triage flagged 1 anomaly(ies): Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
-      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
-    },
-    {
-      "run_id": "RUN-20261223-0513",
-      "timestamp": "2026-12-23 05:13 UTC",
-      "status": "SUCCESS",
-      "severity": "HIGH",
-      "events_processed": 2807,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-23 05:13 UTC",
-        "failed_logins_15m": 19,
-        "api_latency_ms": 410,
-        "conversion_drop_pct": 0.6,
-        "events_processed": 2807
-      },
-      "anomalies": [
-        "Spike in failed SSH/Auth attempts (19 in 15m)",
-        "Elevated API p95 latency (410 ms vs <180 ms baseline)"
-      ],
-      "ai_summary": "Automated triage flagged 2 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m); Elevated API p95 latency (410 ms vs <180 ms baseline). Root-cause correlation points to transient traffic burst / credential stuffing.",
       "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
     }
   ]
