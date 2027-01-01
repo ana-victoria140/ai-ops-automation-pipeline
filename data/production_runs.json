@@ -1,7 +1,25 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2027-01-01 14:40 UTC",
+  "last_updated": "2027-01-01 23:22 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20270101-2322",
+      "timestamp": "2027-01-01 23:22 UTC",
+      "status": "SUCCESS",
+      "severity": "NORMAL",
+      "events_processed": 2634,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2027-01-01 23:22 UTC",
+        "failed_logins_15m": 3,
+        "api_latency_ms": 140,
+        "conversion_drop_pct": 1.1,
+        "events_processed": 2634
+      },
+      "anomalies": [],
+      "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
+      "recommended_action": "Continue scheduled monitoring."
+    },
     {
       "run_id": "RUN-20270101-1440",
       "timestamp": "2027-01-01 14:40 UTC",
@@ -468,24 +486,6 @@
         "api_latency_ms": 132,
         "conversion_drop_pct": 0.8,
         "events_processed": 1452
-      },
-      "anomalies": [],
-      "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
-      "recommended_action": "Continue scheduled monitoring."
-    },
-    {
-      "run_id": "RUN-20261224-0519",
-      "timestamp": "2026-12-24 05:19 UTC",
-      "status": "SUCCESS",
-      "severity": "NORMAL",
-      "events_processed": 2474,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-24 05:19 UTC",
-        "failed_logins_15m": 2,
-        "api_latency_ms": 118,
-        "conversion_drop_pct": 0.6,
-        "events_processed": 2474
       },
       "anomalies": [],
       "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
