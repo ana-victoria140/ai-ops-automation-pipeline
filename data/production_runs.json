@@ -1,7 +1,28 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2026-12-31 23:15 UTC",
+  "last_updated": "2027-01-01 05:51 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20270101-0551",
+      "timestamp": "2027-01-01 05:51 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 3655,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2027-01-01 05:51 UTC",
+        "failed_logins_15m": 19,
+        "api_latency_ms": 410,
+        "conversion_drop_pct": 0.4,
+        "events_processed": 3655
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (19 in 15m)",
+        "Elevated API p95 latency (410 ms vs <180 ms baseline)"
+      ],
+      "ai_summary": "Automated triage flagged 2 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m); Elevated API p95 latency (410 ms vs <180 ms baseline). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20261231-2315",
       "timestamp": "2026-12-31 23:15 UTC",
@@ -462,26 +483,6 @@
         "api_latency_ms": 125,
         "conversion_drop_pct": 14.5,
         "events_processed": 2189
-      },
-      "anomalies": [
-        "Funnel conversion drop detected (-14.5%)"
-      ],
-      "ai_summary": "Automated triage flagged 1 anomaly(ies): Funnel conversion drop detected (-14.5%). Root-cause correlation points to transient traffic burst / credential stuffing.",
-      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
-    },
-    {
-      "run_id": "RUN-20261223-1318",
-      "timestamp": "2026-12-23 13:18 UTC",
-      "status": "SUCCESS",
-      "severity": "MEDIUM",
-      "events_processed": 2432,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-23 13:18 UTC",
-        "failed_logins_15m": 4,
-        "api_latency_ms": 129,
-        "conversion_drop_pct": 14.5,
-        "events_processed": 2432
       },
       "anomalies": [
         "Funnel conversion drop detected (-14.5%)"
