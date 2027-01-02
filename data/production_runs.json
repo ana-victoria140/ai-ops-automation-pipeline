@@ -1,7 +1,27 @@
 {
   "pipeline_name": "Autonomous Telemetry & AI Triage Workflow",
-  "last_updated": "2027-01-01 23:22 UTC",
+  "last_updated": "2027-01-02 05:18 UTC",
   "runs": [
+    {
+      "run_id": "RUN-20270102-0518",
+      "timestamp": "2027-01-02 05:18 UTC",
+      "status": "SUCCESS",
+      "severity": "HIGH",
+      "events_processed": 3717,
+      "latency_saved_sec": 420,
+      "metrics": {
+        "timestamp": "2027-01-02 05:18 UTC",
+        "failed_logins_15m": 34,
+        "api_latency_ms": 132,
+        "conversion_drop_pct": 0.4,
+        "events_processed": 3717
+      },
+      "anomalies": [
+        "Spike in failed SSH/Auth attempts (34 in 15m)"
+      ],
+      "ai_summary": "Automated triage flagged 1 anomaly(ies): Spike in failed SSH/Auth attempts (34 in 15m). Root-cause correlation points to transient traffic burst / credential stuffing.",
+      "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
+    },
     {
       "run_id": "RUN-20270101-2322",
       "timestamp": "2027-01-01 23:22 UTC",
@@ -472,24 +492,6 @@
       ],
       "ai_summary": "Automated triage flagged 1 anomaly(ies): Spike in failed SSH/Auth attempts (19 in 15m). Root-cause correlation points to transient traffic burst / credential stuffing.",
       "recommended_action": "Rate-limit offending IP block and verify webhook/endpoint health."
-    },
-    {
-      "run_id": "RUN-20261224-1327",
-      "timestamp": "2026-12-24 13:27 UTC",
-      "status": "SUCCESS",
-      "severity": "NORMAL",
-      "events_processed": 1452,
-      "latency_saved_sec": 420,
-      "metrics": {
-        "timestamp": "2026-12-24 13:27 UTC",
-        "failed_logins_15m": 4,
-        "api_latency_ms": 132,
-        "conversion_drop_pct": 0.8,
-        "events_processed": 1452
-      },
-      "anomalies": [],
-      "ai_summary": "All telemetry streams within nominal thresholds. No automated containment or rollback actions required.",
-      "recommended_action": "Continue scheduled monitoring."
     }
   ]
 }
